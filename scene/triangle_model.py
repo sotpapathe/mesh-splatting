@@ -31,6 +31,8 @@ from simple_knn._C import distCUDA2
 import math
 import rdel
 
+from model import INeuTex
+
 
 
 def random_rotation_matrices(num_matrices, device='cpu'):
@@ -164,6 +166,9 @@ class TriangleModel:
         self.iteration_count = 0
 
         self.use_sparse_adam = use_sparse_adam
+
+        # TODO: neutex
+        self._tex_model = INeuTex(device=torch.device("cuda"))
 
         self.setup_functions()
 
